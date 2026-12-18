@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIT Club Joining Form</title>
+
+<style>
+  * {margin:0; padding:0; box-sizing:border-box; font-family:Roboto, Arial;}
+
+  body {
+    background:#ece7f5;
+    padding:30px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .form-container {
+    width:100%;
+    max-width:650px;
+  }
+
+  /* Card */
+  .card {
+    background:#fff;
+    border-radius:12px;
+    padding:28px;
+    margin-bottom:18px;
+    border:1px solid #e0e0e0;
+    box-shadow:0 2px 10px rgba(0,0,0,0.04);
+    transition:.25s;
+  }
+  .card:hover {
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  }
+
+  /* Title Card */
+  .title-card {
+    border-top:12px solid #673ab7;
+    text-align:center;
+  }
+  .title-card h1 {
+    font-size:34px;
+    font-weight:500;
+    color:#2b2b2b;
+    margin-bottom:10px;
+  }
+  .title-card p {
+    font-size:15px;
+    color:#555;
+    margin-top:6px;
+  }
+  .required-note {
+    color:#d93025;
+    font-size:14px;
+    margin-top:14px;
+  }
+
+  /* Labels */
+  .question-title {
+    font-size:18px;
+    font-weight:500;
+    color:#2b2b2b;
+    margin-bottom:18px;
+    display:block;
+  }
+  .required-star {color:#d93025;}
+
+  /* Inputs */
+  input[type=text],
+  input[type=number] {
+    width:100%;
+    padding:10px 0;
+    border:none;
+    border-bottom:2px solid #ccc;
+    font-size:15px;
+    outline:none;
+    transition:.25s;
+  }
+  input:focus {
+    border-bottom:2px solid #673ab7;
+  }
+
+  /* Options */
+  .option-group,
+  .sub-options {
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .sub-options {
+    margin-left:30px;
+    transition: opacity 0.25s;
+  }
+  /* Visual cue when sub-options are locked */
+  .sub-options.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .option-label {
+    display:flex;
+    align-items:center;
+    font-size:15px;
+    color:#333;
+    cursor:pointer;
+  }
+  .option-label input {
+    margin-right:12px;
+    width:18px;
+    height:18px;
+    accent-color:#673ab7;
+  }
+
+  /* Footer Buttons */
+  .form-footer {
+    display:flex;
+    justify-content:space-between;
+    margin-top:20px;
+  }
+
+  .submit-btn {
+    background:#673ab7;
+    color:#fff;
+    padding:12px 26px;
+    border:none;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+    transition:.25s;
+  }
+  .submit-btn:hover {
+    background:#4d2b90;
+    font-weight: bold; /* Fixed invalid 'thick' value */
+  }
+
+  .clear-btn {
+    background:none;
+    border:none;
+    color:#673ab7;
+    font-size:15px;
+    padding:10px 16px;
+    border-radius:6px;
+    cursor:pointer;
+    transition:.25s;
+  }
+  .clear-btn:hover {
+    background:rgba(103,58,183,0.1);
+  }
+</style>
+</head>
+
+<body>
+<div class="form-container">
+<form id="clubForm" action="success.html" method="POST">
+
+  <!-- Header -->
+  <div class="card title-card">
+    <h1>Club Joining Details Form</h1>
+    <p>Please fill out this form for the upcoming club recruitment criteria.</p>
+    <p class="required-note">* Indicates a mandatory field</p>
+  </div>
+
+  <!-- Registration Number -->
+  <div class="card">
+    <label class="question-title">Registration Number <span class="required-star">*</span></label>
+    <input type="text" id="regNo" name="reg_no" placeholder="Your VIT registration number (e.g., 24BCE1234)" required>
+  </div>
+
+  <!-- Age -->
+  <div class="card">
+    <label class="question-title">Your Age <span class="required-star">*</span></label>
+    <input type="number" name="age" placeholder="Your age" required min="17" max="25">
+  </div>
+
+  <!-- Club Selection -->
+  <div class="card">
+    <span class="question-title">Which club do you want to apply for? <span class="required-star">*</span></span>
+    <div class="option-group">
+      <label class="option-label"><input type="checkbox" name="clubs" value="club1"> Club 1</label>
+      <label class="option-label"><input type="checkbox" name="clubs" value="club2"> Club 2</label>
+      <label class="option-label"><input type="checkbox" name="clubs" value="club3"> Club 3</label>
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="card">
+    <span class="question-title">What skills do you have? <span class="required-star">*</span></span>
+    <div class="option-group">
+      <label class="option-label"><input type="radio" name="skill_track" value="tech" required> Technical Skills:</label>
+      
+      <!-- Disabled by default until Technical Skills is clicked -->
+      <div class="sub-options disabled" id="techSubOptions">
+        <label class="option-label"><input type="checkbox" name="tech_skills" value="coding" disabled> Coding</label>
+        <label class="option-label"><input type="checkbox" name="tech_skills" value="testing" disabled> Testing</label>
+      </div>
+
+      <label class="option-label"><input type="radio" name="skill_track" value="management"> Management Skills</label>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="form-footer">
+    <button type="submit" class="submit-btn">Submit Request to Club Members</button>
+    <button type="reset" class="clear-btn">Clear form</button>
+  </div>
+
+</form>
+</div>
+
+<!-- Simple JavaScript Logic -->
+<script>
+  const form = document.getElementById('clubForm');
+  const regNoInput = document.getElementById('regNo');
+  const skillRadios = document.querySelectorAll('input[name="skill_track"]');
+  const techSubContainer = document.getElementById('techSubOptions');
+  const techCheckboxes = techSubContainer.querySelectorAll('input[type="checkbox"]');
+
+  // 1. Auto-capitalize VIT Registration Number as the user types
+  regNoInput.addEventListener('input', function() {
+    this.value = this.value.toUpperCase();
+  });
+
+  // 2. Enable/Disable Technical sub-options based on radio selection
+  skillRadios.forEach(radio => {
+    radio.addEventListener('change', function() {
+      if (this.value === 'tech') {
+        techSubContainer.classList.remove('disabled');
+        techCheckboxes.forEach(cb => cb.disabled = false);
+      } else {
+        techSubContainer.classList.add('disabled');
+        techCheckboxes.forEach(cb => {
+          cb.disabled = true;
+          cb.checked = false; // Uncheck if they switch to Management
+        });
+      }
+    });
+  });
+
+  // 3. Validate checkboxes & VIT Reg No format before submitting
+  form.addEventListener('submit', function(event) {
+    // Check if Reg No matches standard VIT format (e.g., 24BCE1234)
+    const vitPattern = /^[0-9]{2}[A-Z]{3}[0-9]{4}$/;
+    if (!vitPattern.test(regNoInput.value.trim())) {
+      alert("Please enter a valid VIT Registration Number (e.g., 24BCE1234).");
+      regNoInput.focus();
+      event.preventDefault(); // Stop form submission
+      return;
+    }
+
+    // Check if at least one club is selected
+    const selectedClubs = document.querySelectorAll('input[name="clubs"]:checked');
+    if (selectedClubs.length === 0) {
+      alert("Please select at least one club to apply for.");
+      event.preventDefault();
+      return;
+    }
+
+    // If Technical Skills is chosen, ensure at least one sub-skill is checked
+    const selectedTrack = document.querySelector('input[name="skill_track"]:checked').value;
+    const selectedTechSkills = document.querySelectorAll('input[name="tech_skills"]:checked');
+    if (selectedTrack === 'tech' && selectedTechSkills.length === 0) {
+      alert("Please select at least one Technical Skill (Coding or Testing).");
+      event.preventDefault();
+      return;
+    }
+  });
+
+  // 4. Confirm before clearing the form
+  form.addEventListener('reset', function(event) {
+    if (!confirm("Are you sure you want to clear all your answers?")) {
+      event.preventDefault(); // Cancel reset if user clicks Cancel
+    } else {
+      // Re-lock the tech sub-options on clear
+      techSubContainer.classList.add('disabled');
+      techCheckboxes.forEach(cb => cb.disabled = true);
+    }
+  });
+</script>
+
+</body>
+</html>
