@@ -1,0 +1,202 @@
+To build this Google Forms–style page from scratch, break it down into five simple steps. Each step builds on the previous one.
+
+Step 1: Set Up the Page Skeleton & Background
+
+Create a file named index.html. Add the basic HTML5 boilerplate and set up a centered, soft-purple page background (#ece7f5) with a container (max-width: 650px) so the form stays neat on wide screens.
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIT Club Joining Form</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Roboto, Arial; }
+    body {
+      background: #ece7f5;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+    }
+    .form-container {
+      width: 100%;
+      max-width: 650px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <form action="success.html" method="POST">
+      <!-- Cards will go here -->
+    </form>
+  </div>
+</body>
+</html>
+Use code with caution.
+
+Step 2: Create the Reusable .card Design
+
+Google Forms puts every question inside its own white rounded box. Create a .card CSS class for all sections, and a .title-card modifier with a thick purple top border (border-top: 12px solid #673ab7) for the header.
+css
+/* Add inside <style> */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 18px;
+  border: 1px solid #e0e0e0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  transition: .25s;
+}
+.card:hover {
+  box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+.title-card {
+  border-top: 12px solid #673ab7;
+  text-align: center;
+}
+.title-card h1 { font-size: 34px; font-weight: 500; color: #2b2b2b; margin-bottom: 10px; }
+.title-card p { font-size: 15px; color: #555; margin-top: 6px; }
+.required-note { color: #d93025; font-size: 14px; margin-top: 14px; }
+Use code with caution.
+Then place the header card inside <form>:
+html
+<div class="card title-card">
+  <h1>Club Joining Details Form</h1>
+  <p>Please fill out this form for the upcoming club recruitment criteria.</p>
+  <p class="required-note">* Indicates a mandatory field</p>
+</div>
+Use code with caution.
+
+Step 3: Add Text & Number Inputs (Bottom-Border Style)
+
+Instead of a full box border around text fields, remove all borders except border-bottom so they look like Material Design / Google Forms inputs.
+css
+/* Add inside <style> */
+.question-title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #2b2b2b;
+  margin-bottom: 18px;
+  display: block;
+}
+.required-star { color: #d93025; }
+
+input[type=text], input[type=number] {
+  width: 100%;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 2px solid #ccc;
+  font-size: 15px;
+  outline: none;
+  transition: .25s;
+}
+input:focus {
+  border-bottom: 2px solid #673ab7;
+}
+Use code with caution.
+Add the Registration Number and Age cards inside <form>:
+html
+<div class="card">
+  <label class="question-title">Registration Number <span class="required-star">*</span></label>
+  <input type="text" name="reg_no" placeholder="Your VIT registration number (e.g., 24BCE1234)" required>
+</div>
+
+<div class="card">
+  <label class="question-title">Your Age <span class="required-star">*</span></label>
+  <input type="number" name="age" placeholder="Your age" required min="17" max="25">
+</div>
+Use code with caution.
+
+Step 4: Build Checkboxes & Nested Radio Options
+
+Use Flexbox (flex-direction: column) to stack options vertically with clean spacing, and accent-color: #673ab7 to automatically color the checkboxes and radio buttons purple without custom icons. Use margin-left: 30px on .sub-options to indent the nested checkboxes.
+css
+/* Add inside <style> */
+.option-group, .sub-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sub-options { margin-left: 30px; }
+
+.option-label {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+}
+.option-label input {
+  margin-right: 12px;
+  width: 18px;
+  height: 18px;
+  accent-color: #673ab7;
+}
+Use code with caution.
+Add the Clubs and Skills cards inside <form>:
+html
+<div class="card">
+  <span class="question-title">Which club do you want to apply for? <span class="required-star">*</span></span>
+  <div class="option-group">
+    <label class="option-label"><input type="checkbox" name="clubs" value="club1"> Club 1</label>
+    <label class="option-label"><input type="checkbox" name="clubs" value="club2"> Club 2</label>
+    <label class="option-label"><input type="checkbox" name="clubs" value="club3"> Club 3</label>
+  </div>
+</div>
+
+<div class="card">
+  <span class="question-title">What skills do you have? <span class="required-star">*</span></span>
+  <div class="option-group">
+    <label class="option-label"><input type="radio" name="skill_track" value="tech" required> Technical Skills:</label>
+    <div class="sub-options">
+      <label class="option-label"><input type="checkbox" value="coding"> Coding</label>
+      <label class="option-label"><input type="checkbox" value="testing"> Testing</label>
+    </div>
+    <label class="option-label"><input type="radio" name="skill_track" value="management"> Management Skills</label>
+  </div>
+</div>
+Use code with caution.
+
+Step 5: Style the Submit & Clear Buttons
+
+Use justify-content: space-between on .form-footer to push the solid purple Submit button to the left and the transparent Clear form (type="reset") button to the right.
+css
+/* Add inside <style> */
+.form-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.submit-btn {
+  background: #673ab7;
+  color: #fff;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .25s;
+}
+.submit-btn:hover { background: #4d2b90; font-weight: bold; }
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #673ab7;
+  font-size: 15px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: .25s;
+}
+.clear-btn:hover { background: rgba(103,58,183,0.1); }
+Use code with caution.
+Add the footer right before </form>:
+html
+<div class="form-footer">
+  <button type="submit" class="submit-btn">Submit Request to Club Members</button>
+  <button type="reset" class="clear-btn">Clear form</button>
+</div>
+Use code with caution.
+Would you like to walk through Step 6: Adding basic JavaScript logic (like unlocking the sub-options and validating checkboxes) in the same step-by-step format, or learn how to build the success.html confirmation page?
